@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PayPilot AI — Agentic Commerce & Revenue Growth Platform with Razorpay Test Mode integration, deterministic Payment Guard, and Merchant Growth Intelligence.">
+    <title>PayPilot AI — Agentic Commerce & Merchant Growth</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Top Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <div>
+                    <h1 class="logo-text">PayPilot <span class="accent">AI</span></h1>
+                    <span class="logo-subtitle">Agentic Commerce & Revenue Growth</span>
+                </div>
+            </div>
+            <!-- Main View Navigation Switcher -->
+            <nav class="nav-tabs">
+                <button class="nav-tab active" data-view="shop" id="navShopBtn">
+                    <span class="tab-icon">🛍️</span> Shop
+                </button>
+                <button class="nav-tab" data-view="merchant" id="navMerchantBtn">
+                    <span class="tab-icon">📈</span> Merchant Growth
+                </button>
+                <button class="nav-tab" data-view="audit" id="navAuditBtn">
+                    <span class="tab-icon">📋</span> Audit Trail
+                </button>
+                <button class="nav-tab" data-view="architecture" id="navArchBtn">
+                    <span class="tab-icon">🏗️</span> Architecture
+                </button>
+            </nav>
+        </div>
+
+        <div class="header-right">
+            <button class="btn-new-session" id="newSessionBtn" title="Start fresh shopping session while keeping merchant analytics">
+                <span>↻</span> New Session
+            </button>
+            <div class="mode-badge" id="modeBadge">
+                <span class="mode-dot"></span>
+                <span id="modeText">Loading Mode...</span>
+            </div>
+            <div class="agent-status" id="agentStatus">
+                <span class="status-dot online"></span>
+                <span>Agent Online</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Views Container -->
+    <main class="views-container">
+
+        <!-- ============================================================ -->
+        <!-- VIEW 1: SHOP (Customer Experience)                           -->
+        <!-- ============================================================ -->
+        <div class="view-panel active" id="viewShop">
+            <div class="shop-grid">
+                <!-- Left Column: AI Shopping Assistant -->
+                <section class="panel chat-panel">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <h2>🤖 AI Shopping Assistant</h2>
+                            <span class="badge-subtle">Gemini 2.5</span>
+                        </div>
+                        <div class="header-actions">
+                            <button class="btn-icon" id="toggleTraceBtn" title="Toggle Agent Trace View">⚡ Trace</button>
+                            <button class="btn-icon" id="clearChatBtn" title="Clear chat messages">↻</button>
+                        </div>
+                    </div>
+
+                    <!-- Optional Safe Agent Trace Inspector -->
+                    <div class="agent-trace-box" id="agentTraceBox" style="display: none;">
+                        <div class="trace-header">
+                            <span>🔍 Safe Agent Execution Trace</span>
+                            <button class="trace-close" id="closeTraceBtn">✕</button>
+                        </div>
+                        <div class="trace-list" id="traceList">
+                            <div class="trace-empty text-muted">Tool calls and execution intents will appear here...</div>
+                        </div>
+                    </div>
+
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message assistant">
+                            <div class="message-avatar">🤖</div>
+                            <div class="message-content">
+                                <p>Welcome to <strong>PayPilot AI</strong>! I'm your autonomous shopping assistant.</p>
+                                <p>I can help you discover products, compare features, find complementary accessories, and guide you through verified checkout.</p>
+                                <div class="suggestion-chips">
+                                    <button class="chip" onclick="window.sendSuggestedChat('I need running shoes under ₹3000')">👟 Running shoes under ₹3000</button>
+                                    <button class="chip" onclick="window.sendSuggestedChat('Compare Sprint Pro and FlexRun')">⚖️ Compare Sprint Pro & FlexRun</button>
+                                    <button class="chip" onclick="window.sendSuggestedChat('What accessories pair with running shoes?')">🎒 Running accessories</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-area">
+                        <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                            <span>PayPilot Agent is reasoning & executing tools...</span>
+                        </div>
+                        <form class="chat-form" id="chatForm">
+                            <input type="text" id="chatInput" placeholder="Ask about products, compare, add to cart, checkout..." autocomplete="off">
+                            <button type="submit" class="btn-send" id="sendBtn">
+                                <span>Send</span>
+                                <span class="send-icon">→</span>
+                            </button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Center Column: Products Catalog -->
+                <section class="panel products-panel">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <h2>🛍️ Products Catalog</h2>
+                            <span class="product-count-badge" id="productCountBadge">15 items</span>
+                        </div>
+                        <div class="product-filters">
+                            <input type="text" id="productSearchInput" class="filter-input" placeholder="Search catalog...">
+                            <select id="categoryFilter" class="filter-select">
+                                <option value="">All Categories</option>
+                                <option value="Running Shoes">Running Shoes</option>
+                                <option value="Accessories">Accessories</option>
+                                <option value="Fitness">Fitness</option>
+                            </select>
+                            <select id="sortFilter" class="filter-select">
+                                <option value="">Sort: Top Rated</option>
+                                <option value="price_asc">Price: Low to High</option>
+                                <option value="price_desc">Price: High to Low</option>
+                                <option value="rating">Highest Rated</option>
+                            </select>
+                            <button class="btn-compare-action" id="compareSelectedBtn" style="display: none;">
+                                Compare Selected (<span id="compareCount">0</span>)
+                            </button>
+                        </div>
+                    </div>
+                    <div class="products-grid" id="productsGrid">
+                        <!-- Product cards rendered dynamically -->
+                    </div>
+                </section>
+
+                <!-- Right Column: Shopping Cart -->
+                <section class="panel cart-panel">
+                    <div class="panel-header">
+                        <h2>🛒 Shopping Cart</h2>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </div>
+                    <div class="cart-items" id="cartItems">
+                        <div class="empty-cart">
+                            <span class="empty-icon">🛒</span>
+                            <p>Your cart is empty</p>
+                            <p class="text-muted">Chat with the AI or click "Add to Cart"</p>
+                        </div>
+                    </div>
+                    <div class="cart-footer" id="cartFooter" style="display: none;">
+                        <div class="cart-total">
+                            <span>Authoritative Total</span>
+                            <span class="total-amount" id="cartTotal">₹0</span>
+                        </div>
+                        <div class="cart-attribution-note" id="cartAttrNote">
+                            🔒 Server-calculated price lock
+                        </div>
+                        <button class="btn-checkout" id="checkoutBtn">
+                            <span>Proceed to Checkout</span>
+                            <span class="checkout-icon">🔒</span>
+                        </button>
+                        <button class="btn-demo-mismatch" id="demoMismatchBtn" title="Development Safety Test: Intercepts tampered amount with 14-point Payment Guard">
+                            🛡️ Safety Test: Mismatch Defense
+                        </button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Bottom Section: Embedded Audit Trail -->
+            <section class="panel shop-audit-panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <h2>📊 Real-Time Activity & Audit Log</h2>
+                        <span class="badge-subtle">14-Point Guarded</span>
+                    </div>
+                    <div class="audit-filter-chips">
+                        <button class="filter-chip active" data-cat="all">All</button>
+                        <button class="filter-chip" data-cat="ai">AI</button>
+                        <button class="filter-chip" data-cat="cart">Cart</button>
+                        <button class="filter-chip" data-cat="payment">Payment</button>
+                        <button class="filter-chip" data-cat="safety">Safety Guard</button>
+                    </div>
+                    <div class="audit-stats" id="auditStats">
+                        <span class="stat" id="statTotal">📋 0</span>
+                        <span class="stat stat-success" id="statSuccess">✓ 0</span>
+                        <span class="stat stat-blocked" id="statBlocked">🛡️ 0</span>
+                    </div>
+                </div>
+                <div class="audit-events" id="auditEvents">
+                    <div class="empty-audit">
+                        <p class="text-muted">Agent and payment activity will stream here in real time...</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- VIEW 2: MERCHANT DASHBOARD & GROWTH ENGINE                   -->
+        <!-- ============================================================ -->
+        <div class="view-panel" id="viewMerchant">
+            <div class="merchant-container">
+                <!-- Merchant Header -->
+                <div class="merchant-header-bar">
+                    <div>
+                        <h2>📈 Merchant Growth & Revenue Intelligence</h2>
+                        <p class="text-muted">Real-time business KPIs and AI conversion metrics computed strictly from SQLite database events.</p>
+                    </div>
+                    <div class="merchant-export-actions">
+                        <button class="btn-export" id="exportOrdersBtn">📥 Export Orders (CSV)</button>
+                        <button class="btn-export" id="exportAuditBtn">📥 Export Audit (CSV)</button>
+                        <button class="btn-refresh" id="refreshMerchantBtn">↻ Refresh</button>
+                    </div>
+                </div>
+
+                <!-- KPI Cards Grid -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-label">Total Conversations</div>
+                        <div class="kpi-value" id="kpiConversations">0</div>
+                        <div class="kpi-sub">Unique customer sessions</div>
+                    </div>
+                    <div class="kpi-card highlight-green">
+                        <div class="kpi-label">Verified Test Revenue</div>
+                        <div class="kpi-value" id="kpiRevenue">₹0</div>
+                        <div class="kpi-sub" id="kpiOrdersCount">0 verified orders</div>
+                    </div>
+                    <div class="kpi-card highlight-purple">
+                        <div class="kpi-label">AI-Attributed Revenue</div>
+                        <div class="kpi-value" id="kpiAiRevenue">₹0</div>
+                        <div class="kpi-sub">From recommended items</div>
+                    </div>
+                    <div class="kpi-card highlight-blue">
+                        <div class="kpi-label">Cross-Sell Revenue</div>
+                        <div class="kpi-value" id="kpiCrossSellRevenue">₹0</div>
+                        <div class="kpi-sub" id="kpiCrossSellRate">0% acceptance rate</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Average Order Value</div>
+                        <div class="kpi-value" id="kpiAov">₹0</div>
+                        <div class="kpi-sub">Per completed checkout</div>
+                    </div>
+                    <div class="kpi-card highlight-red">
+                        <div class="kpi-label">Blocked Unsafe Actions</div>
+                        <div class="kpi-value" id="kpiBlocked">0</div>
+                        <div class="kpi-sub">Guarded by Payment Guard</div>
+                    </div>
+                </div>
+
+                <!-- Middle Section: Funnel & AI Attribution -->
+                <div class="merchant-split-grid">
+                    <!-- Funnel Section -->
+                    <div class="card-panel">
+                        <div class="card-header">
+                            <h3>🔻 End-to-End Commerce Conversion Funnel</h3>
+                            <span class="badge-subtle" id="funnelConversionRate">0% Overall</span>
+                        </div>
+                        <div class="funnel-container" id="funnelContainer">
+                            <!-- Funnel bars rendered dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- AI Revenue Attribution Breakdown -->
+                    <div class="card-panel">
+                        <div class="card-header">
+                            <h3>⚡ AI Revenue Attribution Breakdown</h3>
+                        </div>
+                        <div class="attribution-breakdown" id="attributionBreakdown">
+                            <div class="attr-bar-row">
+                                <div class="attr-bar-label">Direct Customer Browsing</div>
+                                <div class="attr-bar-track">
+                                    <div class="attr-bar-fill direct" id="barDirect" style="width: 0%;"></div>
+                                </div>
+                                <div class="attr-bar-amount" id="valDirect">₹0</div>
+                            </div>
+                            <div class="attr-bar-row">
+                                <div class="attr-bar-label">AI Search & Recommendations</div>
+                                <div class="attr-bar-track">
+                                    <div class="attr-bar-fill ai" id="barAi" style="width: 0%;"></div>
+                                </div>
+                                <div class="attr-bar-amount" id="valAi">₹0</div>
+                            </div>
+                            <div class="attr-bar-row">
+                                <div class="attr-bar-label">AI Contextual Cross-Sells</div>
+                                <div class="attr-bar-track">
+                                    <div class="attr-bar-fill cross" id="barCross" style="width: 0%;"></div>
+                                </div>
+                                <div class="attr-bar-amount" id="valCross">₹0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Opportunities & Campaign Orchestrator Section -->
+                <div class="merchant-split-grid">
+                    <!-- Growth Opportunities -->
+                    <div class="card-panel">
+                        <div class="card-header">
+                            <h3>💡 Automated Growth Opportunities</h3>
+                        </div>
+                        <div class="opportunities-list" id="opportunitiesList">
+                            <!-- Opportunities loaded dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- AI Growth Campaign Orchestrator -->
+                    <div class="card-panel">
+                        <div class="card-header">
+                            <h3>🎯 AI Growth Campaign Orchestrator</h3>
+                            <button class="btn-primary-sm" id="openCreateCampaignBtn">+ Draft New Campaign</button>
+                        </div>
+                        <div class="campaigns-list" id="campaignsList">
+                            <!-- Campaigns loaded dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Merchant Insights Agent Q&A -->
+                <div class="card-panel">
+                    <div class="card-header">
+                        <h3>🧠 Merchant Revenue Insights Agent</h3>
+                        <span class="badge-subtle">Grounded Database Reasoning</span>
+                    </div>
+                    <div class="merchant-chat-box">
+                        <div class="merchant-quick-questions">
+                            <button class="btn-chip" onclick="window.askMerchantInsight('How is PayPilot helping revenue?')">"How is PayPilot helping revenue?"</button>
+                            <button class="btn-chip" onclick="window.askMerchantInsight('Which cross-sell performs best?')">"Which cross-sell performs best?"</button>
+                            <button class="btn-chip" onclick="window.askMerchantInsight('How many payments were blocked by Payment Guard?')">"How many payments were blocked?"</button>
+                        </div>
+                        <div class="merchant-response-box" id="merchantInsightResponse">
+                            <p class="text-muted">Select a question above or type your inquiry to get real-time business insights from your store's transactions.</p>
+                        </div>
+                        <form class="merchant-ask-form" id="merchantAskForm">
+                            <input type="text" id="merchantAskInput" placeholder="Ask merchant insight (e.g., 'What is my AI attribution rate?')...">
+                            <button type="submit" class="btn-send">Analyze</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Recent Orders Table -->
+                <div class="card-panel">
+                    <div class="card-header">
+                        <h3>📦 Verified Orders Ledger</h3>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table" id="ordersTable">
+                            <thead>
+                                <tr>
+                                    <th>Internal Order ID</th>
+                                    <th>Razorpay Order ID</th>
+                                    <th>Mode</th>
+                                    <th>Status</th>
+                                    <th>Amount</th>
+                                    <th>Created At</th>
+                                    <th>Items Snapshot</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTableBody">
+                                <tr><td colspan="7" class="text-center text-muted">No orders recorded yet.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- VIEW 3: DEDICATED AUDIT TRAIL VIEW                           -->
+        <!-- ============================================================ -->
+        <div class="view-panel" id="viewAudit">
+            <div class="audit-view-container">
+                <div class="merchant-header-bar">
+                    <div>
+                        <h2>📋 Comprehensive System & Agent Audit Trail</h2>
+                        <p class="text-muted">Immutable, filterable log of all customer actions, agent tool calls, Payment Guard checks, and payment verifications.</p>
+                    </div>
+                    <div class="audit-controls">
+                        <select id="auditActorFilter" class="filter-select">
+                            <option value="">All Actors</option>
+                            <option value="USER">Customer (USER)</option>
+                            <option value="AI_AGENT">AI Agent</option>
+                            <option value="PAYMENT_GUARD">Payment Guard</option>
+                            <option value="RAZORPAY">Razorpay Gateway</option>
+                            <option value="MERCHANT">Merchant</option>
+                        </select>
+                        <select id="auditCategoryFilter" class="filter-select">
+                            <option value="all">All Action Categories</option>
+                            <option value="ai">AI Tool Execution</option>
+                            <option value="cart">Cart Modifications</option>
+                            <option value="payment">Payment & Orders</option>
+                            <option value="safety">Safety Guard Blocks</option>
+                            <option value="campaign">Campaign Lifecycle</option>
+                            <option value="merchant">Merchant Actions</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="audit-full-table-card">
+                    <div class="audit-events full-height" id="fullAuditEvents">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- VIEW 4: ARCHITECTURE & EXPLAINABILITY (Pitch Ready)          -->
+        <!-- ============================================================ -->
+        <div class="view-panel" id="viewArchitecture">
+            <div class="arch-container">
+                <div class="merchant-header-bar">
+                    <div>
+                        <h2>🏗️ PayPilot AI Architecture & Safety Boundary</h2>
+                        <p class="text-muted">Built for the Razorpay AI Builder Internship 2026 — Track 1: AI Growth & Agentic Commerce.</p>
+                    </div>
+                </div>
+
+                <div class="arch-flow-grid">
+                    <div class="arch-card">
+                        <div class="arch-step">1. Customer Intent</div>
+                        <h4>Natural Language Understanding</h4>
+                        <p>Customer interacts with conversational shopping assistant powered by Google Gemini with tool calling.</p>
+                    </div>
+                    <div class="arch-arrow">→</div>
+                    <div class="arch-card">
+                        <div class="arch-step">2. Controlled Tool Layer</div>
+                        <h4>Bounded Execution</h4>
+                        <p>Agent calls 10+ strictly deterministic backend tools: search, scoring, comparisons, cart management, and contextual cross-selling.</p>
+                    </div>
+                    <div class="arch-arrow">→</div>
+                    <div class="arch-card highlight-guard">
+                        <div class="arch-step">3. 14-Point Payment Guard</div>
+                        <h4>Safety & Determinism</h4>
+                        <p>AI NEVER directly controls money. Payment Guard recalculates total server-side and executes 14 safety validations.</p>
+                    </div>
+                    <div class="arch-arrow">→</div>
+                    <div class="arch-card highlight-razorpay">
+                        <div class="arch-step">4. Razorpay Test Mode</div>
+                        <h4>Test Checkout & Signature Verification</h4>
+                        <p>Order created on backend. Customer completes test checkout. Server verifies HMAC-SHA256 signature before marking PAID.</p>
+                    </div>
+                </div>
+
+                <div class="arch-details-split">
+                    <div class="card-panel">
+                        <h3>🛡️ 14-Point Payment Guard Invariants</h3>
+                        <ul class="guard-invariants-list">
+                            <li><strong>1. Explicit Confirmation:</strong> Customer must confirm intent to pay</li>
+                            <li><strong>2. Cart Integrity:</strong> Cart session verified in database</li>
+                            <li><strong>3. Cart Not Empty:</strong> Must contain at least 1 valid product</li>
+                            <li><strong>4. Product Existence:</strong> Products must exist in catalog</li>
+                            <li><strong>5. Active Status:</strong> Inactive products are blocked</li>
+                            <li><strong>6. Positive Quantities:</strong> Integer quantities ≥ 1</li>
+                            <li><strong>7. Quantity Bounds:</strong> Normal cart item limits</li>
+                            <li><strong>8. Inventory Availability:</strong> Stock verified prior to checkout</li>
+                            <li><strong>9. Authoritative Total:</strong> Calculated on server, not client</li>
+                            <li><strong>10. Price Integrity:</strong> No price tampering allowed</li>
+                            <li><strong>11. Exact Match:</strong> Requested payment == Server total</li>
+                            <li><strong>12. Currency Validation:</strong> Strict INR currency rule</li>
+                            <li><strong>13. Safety Threshold:</strong> Under configured max amount limit</li>
+                            <li><strong>14. Idempotency Guard:</strong> Prevents duplicate order billing</li>
+                        </ul>
+                    </div>
+
+                    <div class="card-panel">
+                        <h3>⚡ AI Revenue Attribution Engine</h3>
+                        <p class="text-muted" style="margin-bottom: 1rem;">How PayPilot measures genuine AI business value without fabrication:</p>
+                        <div class="attr-formula-box">
+                            <div class="formula-title">Direct vs. AI-Attributed Classification:</div>
+                            <ul>
+                                <li><code>DIRECT</code>: Added via manual catalog browse</li>
+                                <li><code>AI_RECOMMENDED</code>: Added following AI product search / ranking</li>
+                                <li><code>AI_CROSS_SELL</code>: Added following contextual accessory pairing suggestion</li>
+                            </ul>
+                            <div class="formula-title" style="margin-top: 1rem;">Atomic Inventory Rule:</div>
+                            <p>Stock is only reduced in a database transaction <em>after</em> signature verification succeeds. Failed/blocked checkouts never alter stock.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ============================================================ -->
+    <!-- MODALS                                                       -->
+    <!-- ============================================================ -->
+
+    <!-- Payment Modal (Razorpay / Demo Checkout) -->
+    <div class="modal-overlay" id="paymentModal" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="paymentModalTitle">Checkout & Payment</h3>
+                <button class="modal-close" id="closePaymentModal">✕</button>
+            </div>
+            <div class="modal-body" id="paymentModalBody">
+                <!-- Loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Guard Validation Modal -->
+    <div class="modal-overlay" id="guardModal" style="display: none;">
+        <div class="modal modal-danger">
+            <div class="modal-header">
+                <h3 id="guardModalTitle">🛡️ PAYMENT GUARD VALIDATION</h3>
+                <button class="modal-close" id="closeGuardModal">✕</button>
+            </div>
+            <div class="modal-body" id="guardModalBody">
+                <!-- Loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Comparison Modal -->
+    <div class="modal-overlay" id="compareModal" style="display: none;">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h3>⚖️ Product Side-by-Side Comparison</h3>
+                <button class="modal-close" id="closeCompareModal">✕</button>
+            </div>
+            <div class="modal-body" id="compareModalBody">
+                <!-- Loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- "Why This Product?" Explainability Modal -->
+    <div class="modal-overlay" id="whyModal" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="whyModalTitle">💡 Explainable Recommendation Score</h3>
+                <button class="modal-close" id="closeWhyModal">✕</button>
+            </div>
+            <div class="modal-body" id="whyModalBody">
+                <!-- Loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Campaign Modal -->
+    <div class="modal-overlay" id="createCampaignModal" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>🎯 Draft New AI Growth Campaign</h3>
+                <button class="modal-close" id="closeCreateCampaignModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <form id="createCampaignForm">
+                    <div class="form-group">
+                        <label>Campaign Name</label>
+                        <input type="text" id="campName" class="form-control" placeholder="e.g. Marathon Runners Bundle" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Campaign Goal</label>
+                        <input type="text" id="campGoal" class="form-control" placeholder="e.g. Boost accessory attachment on running shoes" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Target Category</label>
+                        <select id="campCategory" class="form-control">
+                            <option value="Running Shoes">Running Shoes</option>
+                            <option value="Fitness">Fitness</option>
+                            <option value="Accessories">Accessories</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Offer Type</label>
+                        <select id="campOfferType" class="form-control">
+                            <option value="CROSS_SELL_BUNDLE">Contextual Cross-Sell Bundle</option>
+                            <option value="ACCESSORY_DISCOUNT">Accessory Attachment Incentive</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Discount Percentage (Max 15% safety limit)</label>
+                        <input type="number" id="campDiscount" class="form-control" min="0" max="15" value="10" step="1" required>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem;">Create Campaign (DRAFT)</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Razorpay Checkout SDK Script -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
